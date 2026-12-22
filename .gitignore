@@ -10,6 +10,7 @@
 # Ignore all environment files.
 /.env*
 .env
+!.env.example
 .env.local
 
 # Ignore all logfiles and tempfiles.
