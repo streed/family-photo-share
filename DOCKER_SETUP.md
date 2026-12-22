@@ -32,7 +32,7 @@ This guide explains how to run Family Photo Share using Docker Compose.
 - **redis**: Redis 7 for Sidekiq job queue with persistence
 
 ### Application Services  
-- **web**: Rails application server (port 3000)
+- **web**: Rails application server (container port 3000, exposed on host port 5000)
 - **sidekiq**: Main worker for general jobs
 - **sidekiq_cron**: Scheduled job worker
 - **sidekiq_image_processing**: Dedicated image processing worker (4 threads)
@@ -66,7 +66,7 @@ docker-compose logs -f sidekiq
 
 ### Accessing Services
 
-- **Rails App**: http://localhost:3000
+- **Rails App**: http://localhost:5000
 - **PostgreSQL**: localhost:5433
 - **Redis**: localhost:6380
 
