@@ -105,9 +105,8 @@ cd family-photo-share
 cp .env.example .env
 # Edit .env with your settings
 
-# 3. Generate Rails master key
-echo "$(docker run --rm ruby:3.4.2 sh -c 'ruby -rsecurerandom -e "puts SecureRandom.hex(32)"')" > .env
-# Add as RAILS_MASTER_KEY in .env
+# 3. Generate Rails master key and append RAILS_MASTER_KEY to .env
+echo "RAILS_MASTER_KEY=$(docker run --rm ruby:3.4.2 sh -c 'ruby -rsecurerandom -e "puts SecureRandom.hex(32)"')" >> .env
 
 # 4. Start all services
 docker-compose up -d
@@ -115,7 +114,7 @@ docker-compose up -d
 # 5. Setup database
 docker-compose exec web rails db:create db:migrate db:seed
 
-# 6. Visit http://localhost:3000
+# 6. Visit http://localhost:5000
 ```
 
 ### 💻 Local Development
@@ -263,10 +262,10 @@ docker-compose -f docker-compose.production.yml exec web rails db:migrate
 #### Health Checks
 ```bash
 # Application health
-curl http://localhost:3000/health
+curl http://localhost:5000/health
 
 # Sidekiq health
-curl http://localhost:3000/sidekiq/stats
+curl http://localhost:5000/sidekiq/stats
 ```
 
 #### Maintenance Tasks
